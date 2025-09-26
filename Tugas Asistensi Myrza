@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+
+void konversiDesimalKeBiner(int desimal) {
+    printf("Angka Desimal  : %d\n", desimal);
+
+    if (desimal % 2 == 0) {
+        printf("Status         : Genap\n");
+    } else {
+        printf("Status         : Ganjil\n");
+    }
+
+    if (desimal == 0) {
+        printf("Biner          : 0000\n");
+        printf("--------------------------\n");
+        return;
+    }
+
+    int biner[32]; 
+    int i = 0;
+    int temp_desimal = desimal;
+
+    while (temp_desimal > 0) {
+        biner[i] = temp_desimal % 2; 
+        temp_desimal = temp_desimal / 2;    
+        i++;
+    }
+
+    printf("Biner          : ");
+
+    int panjang_bit_asli = i;
+    int sisa = panjang_bit_asli % 4;
+    int padding = 0;
+    if (sisa != 0) {
+        padding = 4 - sisa;
+    }
+
+    for (int j = 0; j < padding; j++) {
+        printf("0");
+    }
+
+    int hitung_cetak = padding;
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", biner[j]);
+        hitung_cetak++;
+        
+        if (hitung_cetak % 4 == 0 && j != 0) {
+            printf(" ");
+        }
+    }
+
+    printf("\n");
+    printf("--------------------------\n");
+}
+
+int main() {
+    
+    konversiDesimalKeBiner(10);      
+    konversiDesimalKeBiner(25);      
+    konversiDesimalKeBiner(192);     
+    konversiDesimalKeBiner(5);       
+    konversiDesimalKeBiner(255);
+    konversiDesimalKeBiner(0);       
+
+    return 0;
+}
